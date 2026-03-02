@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DigiPay – Payments</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sand: #E8C9A0;
+    --sand-light: #F2DFC0;
+    --sand-btn: #D4A96A;
+    --sand-dark: #C49452;
+    --sand-active: #EBBB8C;
+    --bg: #F5F3EF;
+    --card-bg: #EFEFEF;
+    --white: #FFFFFF;
+    --text-dark: #2A2A2A;
+    --text-mid: #5A5A5A;
+    --text-light: #888;
+    --border: #E0DDD8;
+    --sidebar-w: 250px;
+    --font: 'DM Sans', sans-serif;
+  }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text-dark);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ── TOP NAV ─────────────────────────────────── */
+  .topnav {
+    display: flex;
+    align-items: center;
+    padding: 18px 32px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    gap: 14px;
+  }
+
+  .logo-circle {
+    width: 46px; height: 46px;
+    background: var(--sand);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-style: italic; font-weight: 700; color: var(--text-dark);
+    letter-spacing: -1px;
+  }
+
+  .brand-name {
+    font-size: 22px; font-weight: 600; color: var(--text-dark);
+    margin-right: auto;
+  }
+
+  .bell-btn {
+    width: 38px; height: 38px;
+    background: var(--sand-active);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    color: var(--white);
+  }
+
+  .bell-btn svg { width: 18px; height: 18px; }
+
+  /* ── BODY LAYOUT ─────────────────────────────── */
+  .layout {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  /* ── SIDEBAR ─────────────────────────────────── */
+  .sidebar {
+    width: var(--sidebar-w);
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    padding: 28px 16px 24px;
+    gap: 0;
+  }
+
+  .sidebar-label {
+    font-size: 12px; color: var(--text-light); letter-spacing: 0.04em;
+    margin-bottom: 10px; padding-left: 6px;
+  }
+
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 16px; font-weight: 500; color: var(--text-mid);
+    cursor: pointer; text-decoration: none;
+    margin-bottom: 2px;
+    transition: background 0.15s;
+  }
+
+  .nav-item:hover { background: #F5F0EA; }
+
+  .nav-item.active {
+    background: #EBBB8C;
+    color: var(--white);
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(212, 169, 106, 0.3);
+  }
+
+  .nav-item svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  .sidebar-spacer { flex: 1; }
+
+  .logout-btn {
+    background: #EBBB8C;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 0;
+    width: 100%;
+    font-size: 14px; font-weight: 600;
+    font-family: var(--font);
+    color: #ffffff;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .logout-btn:hover { background: var(--sand-dark); }
+
+  /* ── MAIN CONTENT ────────────────────────────── */
+  .main {
+    flex: 1;
+    padding: 32px 40px;
+    background: var(--bg);
+    overflow-y: auto;
+  }
+
+  /* Page header row */
+  .page-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .page-icon {
+    width: 52px; height: 52px;
+    background: #EBBB8C;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .page-icon svg { width: 28px; height: 28px; color: white; }
+
+  .page-title {
+    font-size: 30px; font-weight: 600;
+    margin-right: auto;
+  }
+
+  .txn-history-btn {
+    border: 1.5px solid var(--text-dark);
+    border-radius: 999px;
+    padding: 8px 22px;
+    font-size: 14px; font-weight: 500;
+    background: var(--white);
+    cursor: pointer;
+    font-family: var(--font);
+    color: var(--text-dark);
+    transition: background 0.15s;
+  }
+  .txn-history-btn:hover { background: #f0ece5; }
+
+  .download-btn {
+    background: #EBBB8C;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 18px;
+    font-size: 13px; font-weight: 600;
+    font-family: var(--font);
+    cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+    color: #ffffff;
+    transition: background 0.15s;
+  }
+  .download-btn:hover { background: var(--sand-dark); }
+
+  /* ── OUTER CARD ──────────────────────────────── */
+  .outer-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 28px;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+
+  /* ── TOP ROW: Payments chart + Gross Income ──── */
+  .top-row {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 18px;
+  }
+
+  /* ── BOTTOM ROW: Retention + Transactions + Tenants ── */
+  .bottom-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .bottom-right {
+    display: flex; flex-direction: column; gap: 18px;
+  }
+
+  /* ── WHITE CARDS ─────────────────────────────── */
+  .card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 20px 22px;
+  }
+
+  .card-title {
+    font-size: 17px; font-weight: 700; margin-bottom: 14px;
+  }
+
+  /* ── CHART ───────────────────────────────────── */
+  .chart-wrap { position: relative; height: 220px; }
+  .chart-svg { width: 100%; height: 100%; overflow: visible; }
+  .chart-axis-label { font-size: 10px; fill: var(--text-light); font-family: var(--font); }
+
+  /* ── GROSS INCOME ────────────────────────────── */
+  .gross-income-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 20px 22px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+
+  .tower-item {
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex; align-items: center; gap: 14px;
+    font-size: 14px; font-weight: 500; color: var(--text-dark);
+  }
+
+  .tower-badge {
+    width: 28px; height: 28px;
+    background: #EBBB8C;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: var(--white);
+    flex-shrink: 0;
+  }
+
+  /* ── TRANSACTIONS CARD ───────────────────────── */
+  .transactions-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 20px 22px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+
+  .txn-amount-row {
+    display: flex; align-items: center; gap: 12px;
+    margin-top: 4px;
+  }
+
+  .txn-amount {
+    font-size: 34px; font-weight: 700; color: var(--text-dark);
+    letter-spacing: -1px;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .peso-sign {
+    font-size: 28px; font-weight: 700;
+  }
+
+  .txn-meta {
+    margin-left: auto;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+
+  .txn-chart-icon {
+    width: 44px; height: 36px;
+  }
+
+  .txn-label {
+    font-size: 11px; font-weight: 500; color: var(--text-mid);
+    text-align: center;
+  }
+
+  /* ── TENANTS CARD ─────────────────────────────── */
+  .tenants-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 20px 22px;
+    display: flex; flex-direction: column; gap: 14px;
+    flex: 1;
+  }
+
+  .progress-row {
+    display: flex; align-items: center; gap: 14px;
+  }
+
+  .progress-bar-wrap {
+    flex: 1;
+    height: 14px;
+    background: var(--card-bg);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: #EBBB8C;
+    border-radius: 999px;
+    width: 85%;
+  }
+
+  .tenant-count-circle {
+    width: 60px; height: 60px;
+    border: 3px solid #E0DDD8;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 700; color: var(--text-dark);
+    flex-shrink: 0;
+  }
+
+  .no-units-text {
+    font-size: 13px; color: var(--text-light);
+    margin-top: -8px;
+  }
+
+  /* Retention chart small */
+  .chart-wrap-sm { position: relative; height: 170px; }
+</style>
+</head>
+<body>
+
+<!-- ── TOP NAV ───────────────────────────────────── -->
+<header class="topnav">
+  <img src="/src/images/Governor's Place Logo - Up.png" alt="Logo" style="height: 46px; width: auto;" />
+  <span class="brand-name">Governor's Place Condominium Association Inc.</span>
+  <div class="bell-btn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+      <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+    </svg>
+  </div>
+</header>
+
+<!-- ── LAYOUT ────────────────────────────────────── -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <p class="sidebar-label">Menu</p>
+
+    <a class="nav-item" href="dashboard.html">
+      <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </a>
+
+    <a class="nav-item" href="tenants.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Tenants
+    </a>
+
+    <a class="nav-item" href="billing.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      Bills
+    </a>
+
+    <a class="nav-item active" href="payments.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="9 9 9 15"/><polyline points="15 9 15 15"/></svg>
+      Payments
+    </a>
+
+    <div class="sidebar-spacer"></div>
+    <button class="logout-btn">Log-out</button>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- Page header -->
+    <div class="page-header">
+      <div class="page-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="9 9 9 15"/><polyline points="15 9 15 15"/></svg>
+      </div>
+      <h1 class="page-title">Payments</h1>
+
+      <button class="txn-history-btn">Transaction History</button>
+
+      <button class="download-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Report
+      </button>
+    </div>
+
+    <!-- Outer card -->
+    <div class="outer-card">
+
+      <!-- TOP ROW: Payments chart + Gross Income -->
+      <div class="top-row">
+
+        <!-- Payments chart card -->
+        <div class="card">
+          <div class="card-title">Payments</div>
+          <div class="chart-wrap">
+            <svg class="chart-svg" viewBox="0 0 460 180" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="blueGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#9DB8F5" stop-opacity="0.55"/>
+                  <stop offset="100%" stop-color="#9DB8F5" stop-opacity="0.04"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Y axis labels -->
+              <text x="0" y="12"  class="chart-axis-label">400</text>
+              <text x="0" y="57"  class="chart-axis-label">300</text>
+              <text x="0" y="102" class="chart-axis-label">200</text>
+              <text x="0" y="147" class="chart-axis-label">100</text>
+              <text x="0" y="174" class="chart-axis-label">0</text>
+
+              <!-- Horizontal grid lines -->
+              <line x1="32" y1="8"   x2="460" y2="8"   stroke="#E5E5E5" stroke-width="1"/>
+              <line x1="32" y1="53"  x2="460" y2="53"  stroke="#E5E5E5" stroke-width="1"/>
+              <line x1="32" y1="98"  x2="460" y2="98"  stroke="#E5E5E5" stroke-width="1"/>
+              <line x1="32" y1="143" x2="460" y2="143" stroke="#E5E5E5" stroke-width="1"/>
+              <line x1="32" y1="170" x2="460" y2="170" stroke="#BDBDBD" stroke-width="1"/>
+
+              <!-- Area fill -->
+              <path d="M32,170 L32,90 C80,85 120,30 170,28 C220,26 250,100 290,115 C330,130 370,115 410,112 C435,110 450,115 460,118 L460,170 Z"
+                    fill="url(#blueGrad)"/>
+              <!-- Line -->
+              <path d="M32,90 C80,85 120,30 170,28 C220,26 250,100 290,115 C330,130 370,115 410,112 C435,110 450,115 460,118"
+                    fill="none" stroke="#D4724A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- X axis labels -->
+              <text x="32"  y="185" class="chart-axis-label" text-anchor="middle">Mon</text>
+              <text x="100" y="185" class="chart-axis-label" text-anchor="middle">Tue</text>
+              <text x="168" y="185" class="chart-axis-label" text-anchor="middle">Wed</text>
+              <text x="236" y="185" class="chart-axis-label" text-anchor="middle">Thu</text>
+              <text x="304" y="185" class="chart-axis-label" text-anchor="middle">Fri</text>
+              <text x="372" y="185" class="chart-axis-label" text-anchor="middle">Sat</text>
+              <text x="440" y="185" class="chart-axis-label" text-anchor="middle">Sun</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Gross Income card -->
+        <div class="gross-income-card">
+          <div class="card-title">Gross Income</div>
+          <div class="tower-item">
+            <div class="tower-badge">1</div>
+            Tower 1 income
+          </div>
+          <div class="tower-item">
+            <div class="tower-badge">2</div>
+            Tower 2 income
+          </div>
+          <div class="tower-item">
+            <div class="tower-badge">3</div>
+            Tower 3 income
+          </div>
+          <div class="tower-item">
+            <div class="tower-badge">4</div>
+            Tower 4 income
+          </div>
+        </div>
+
+      </div><!-- /top-row -->
+
+      <!-- BOTTOM ROW -->
+      <div class="bottom-row">
+
+        <!-- Retention chart -->
+        <div class="card">
+          <div class="card-title">Retention</div>
+          <div class="chart-wrap-sm">
+            <svg class="chart-svg" viewBox="0 0 420 155" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="blueGrad2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#9DB8F5" stop-opacity="0.55"/>
+                  <stop offset="100%" stop-color="#9DB8F5" stop-opacity="0.04"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Y axis labels -->
+              <text x="0" y="12"  class="chart-axis-label">400</text>
+              <text x="0" y="52"  class="chart-axis-label">300</text>
+              <text x="0" y="92"  class="chart-axis-label">200</text>
+              <text x="0" y="132" class="chart-axis-label">100</text>
+              <text x="0" y="150" class="chart-axis-label">0</text>
+
+              <line x1="30" y1="8"   x2="420" y2="8"   stroke="#E5E5E5" stroke-width="1"/>
+              <line x1="30" y1="48"  x2="420" y2="48"  stroke="#E5E5E5" stroke-width="1"/>
+              <line x1="30" y1="88"  x2="420" y2="88"  stroke="#E5E5E5" stroke-width="1"/>
+              <line x1="30" y1="128" x2="420" y2="128" stroke="#E5E5E5" stroke-width="1"/>
+              <line x1="30" y1="148" x2="420" y2="148" stroke="#BDBDBD" stroke-width="1"/>
+
+              <!-- Area fill -->
+              <path d="M30,148 L30,88 C70,75 100,30 150,35 C190,38 210,90 250,110 C275,122 300,80 330,72 C355,65 390,88 420,92 L420,148 Z"
+                    fill="url(#blueGrad2)"/>
+              <!-- Line -->
+              <path d="M30,88 C70,75 100,30 150,35 C190,38 210,90 250,110 C275,122 300,80 330,72 C355,65 390,88 420,92"
+                    fill="none" stroke="#D4724A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <text x="30"  y="165" class="chart-axis-label" text-anchor="middle">Mon</text>
+              <text x="90"  y="165" class="chart-axis-label" text-anchor="middle">Tue</text>
+              <text x="150" y="165" class="chart-axis-label" text-anchor="middle">Wed</text>
+              <text x="210" y="165" class="chart-axis-label" text-anchor="middle">Thu</text>
+              <text x="270" y="165" class="chart-axis-label" text-anchor="middle">Fri</text>
+              <text x="330" y="165" class="chart-axis-label" text-anchor="middle">Sat</text>
+              <text x="390" y="165" class="chart-axis-label" text-anchor="middle">Sun</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Right: Transactions + Tenants -->
+        <div class="bottom-right">
+
+          <!-- Transactions -->
+          <div class="transactions-card">
+            <div class="card-title">Transactions</div>
+            <div class="txn-amount-row">
+              <div class="txn-amount">
+                <!-- Philippine Peso sign -->
+                <svg width="30" height="36" viewBox="0 0 30 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <text x="0" y="28" font-family="DM Sans, sans-serif" font-size="30" font-weight="700" fill="#2A2A2A">₱</text>
+                </svg>
+                12,563,364.00
+              </div>
+              <div class="txn-meta">
+                <!-- Bar chart icon -->
+                <svg class="txn-chart-icon" viewBox="0 0 44 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="2"  y="18" width="8"  height="10" rx="2" fill="#EBBB8C"/>
+                  <rect x="14" y="10" width="8"  height="18" rx="2" fill="#EBBB8C"/>
+                  <rect x="26" y="4"  width="8"  height="24" rx="2" fill="#EBBB8C"/>
+                  <polyline points="6,18 18,10 30,4" stroke="#D4724A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </svg>
+                <span class="txn-label">Previous<br>Month</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tenants -->
+          <div class="tenants-card">
+            <div class="card-title">Tenants</div>
+            <div class="progress-row">
+              <div class="progress-bar-wrap">
+                <div class="progress-bar-fill"></div>
+              </div>
+              <div class="tenant-count-circle">304</div>
+            </div>
+            <span class="no-units-text">No units available</span>
+          </div>
+
+        </div><!-- /bottom-right -->
+
+      </div><!-- /bottom-row -->
+
+    </div><!-- /outer-card -->
+  </main>
+
+</div><!-- /layout -->
+
+</body>
+</html>

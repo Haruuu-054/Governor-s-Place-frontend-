@@ -1,0 +1,1120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DigiPay – Billings</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="/scripts/billing.js"></script>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --sand: #e8c9a0;
+        --sand-light: #f2dfc0;
+        --sand-btn: #d4a96a;
+        --sand-dark: #c49452;
+        --sand-active: #ebbb8c;
+        --bg: #f5f3ef;
+        --card-bg: #efefef;
+        --white: #ffffff;
+        --text-dark: #2a2a2a;
+        --text-mid: #5a5a5a;
+        --text-light: #888;
+        --border: #e0ddd8;
+        --sidebar-w: 250px;
+        --font: "DM Sans", sans-serif;
+      }
+
+      body {
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--text-dark);
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      /* ── TOP NAV ─────────────────────────────────── */
+      .topnav {
+        display: flex;
+        align-items: center;
+        padding: 18px 32px;
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+        gap: 14px;
+      }
+
+      .logo-circle {
+        width: 46px;
+        height: 46px;
+        background: var(--sand);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+
+      .brand-name {
+        font-size: 22px;
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-right: auto;
+      }
+
+      .bell-btn {
+        width: 38px;
+        height: 38px;
+        background: var(--sand-active);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: var(--white);
+      }
+      .bell-btn svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      /* ── BODY LAYOUT ─────────────────────────────── */
+      .layout {
+        display: flex;
+        flex: 1;
+        overflow: hidden;
+      }
+
+      /* ── SIDEBAR ─────────────────────────────────── */
+      .sidebar {
+        width: var(--sidebar-w);
+        background: var(--white);
+        border-right: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        padding: 28px 16px 24px;
+      }
+
+      .sidebar-label {
+        font-size: 12px;
+        color: var(--text-light);
+        letter-spacing: 0.04em;
+        margin-bottom: 10px;
+        padding-left: 6px;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--text-mid);
+        cursor: pointer;
+        text-decoration: none;
+        margin-bottom: 2px;
+        transition: background 0.15s;
+      }
+      .nav-item:hover {
+        background: #f5f0ea;
+      }
+      .nav-item.active {
+        background: var(--sand-active);
+        color: var(--white);
+        font-weight: 600;
+        box-shadow: 0 4px 12px rgba(212, 169, 106, 0.3);
+      }
+      .nav-item svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+      }
+
+      .sidebar-spacer {
+        flex: 1;
+      }
+
+      .logout-btn {
+        background: var(--sand-active);
+        border: none;
+        border-radius: 10px;
+        padding: 11px 0;
+        width: 100%;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: var(--font);
+        color: #ffffff;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .logout-btn:hover {
+        background: var(--sand-dark);
+      }
+
+      /* ── MAIN ────────────────────────────────────── */
+      .main {
+        flex: 1;
+        padding: 40px 48px;
+        background: var(--bg);
+        overflow-y: auto;
+      }
+
+      /* Page header */
+      .page-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 28px;
+      }
+
+      .page-icon {
+        width: 52px;
+        height: 52px;
+        background: var(--sand-active);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .page-icon svg {
+        width: 28px;
+        height: 28px;
+        color: white;
+      }
+
+      .page-title {
+        font-size: 30px;
+        font-weight: 600;
+        flex: 1;
+      }
+
+      .download-btn {
+        background: var(--sand-active);
+        border: none;
+        border-radius: 10px;
+        padding: 10px 20px;
+        font-size: 13px;
+        font-weight: 600;
+        font-family: var(--font);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--white);
+        transition: background 0.15s;
+      }
+      .download-btn:hover {
+        background: var(--sand-dark);
+      }
+      .download-btn svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      /* ── OUTER CARD ──────────────────────────────── */
+      .outer-card {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 28px 32px 36px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      /* ── BILLING PERIOD BANNER ───────────────────── */
+      .billing-banner {
+        background: var(--white);
+        border-radius: 14px;
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .clock-icon {
+        width: 44px;
+        height: 44px;
+        background: var(--sand-active);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        color: white;
+      }
+      .clock-icon svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .billing-banner-text {
+        font-size: 15px;
+        font-weight: 700;
+        flex: 1;
+      }
+
+      .set-calendar-btn {
+        background: var(--sand-active);
+        border: none;
+        border-radius: 10px;
+        padding: 10px 20px;
+        font-size: 13px;
+        font-weight: 600;
+        font-family: var(--font);
+        cursor: pointer;
+        color: var(--white);
+        transition: background 0.15s;
+        white-space: nowrap;
+      }
+      .set-calendar-btn:hover {
+        background: var(--sand-dark);
+      }
+
+      /* ── TENANTS BANNER ──────────────────────────── */
+      .tenants-banner {
+        background: var(--white);
+        border-radius: 14px;
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .users-icon {
+        width: 44px;
+        height: 44px;
+        background: var(--sand-active);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        color: white;
+      }
+      .users-icon svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .tenants-banner-text {
+        font-size: 15px;
+        font-weight: 700;
+        flex: 1;
+      }
+
+      .view-tenants-banner-btn {
+        background: var(--sand-active);
+        border: none;
+        border-radius: 10px;
+        padding: 10px 20px;
+        font-size: 13px;
+        font-weight: 600;
+        font-family: var(--font);
+        cursor: pointer;
+        color: var(--white);
+        transition: background 0.15s;
+        white-space: nowrap;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .view-tenants-banner-btn:hover {
+        background: var(--sand-dark);
+      }
+
+      /* ── FEES SECTION ────────────────────────────── */
+      .fees-section {
+        background: var(--white);
+        border-radius: 14px;
+        padding: 18px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      #fixed-fees {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .fees-group-label {
+        font-size: 13px;
+        color: var(--text-mid);
+        font-weight: 500;
+        margin-bottom: 2px;
+      }
+
+      .fee-row {
+        background: var(--card-bg);
+        border-radius: 10px;
+        padding: 12px 14px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .fee-plus-icon {
+        width: 24px;
+        height: 24px;
+        background: var(--sand-active);
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1;
+      }
+
+      .fee-name {
+        font-size: 13px;
+        color: var(--text-dark);
+        font-weight: 500;
+        flex: 1;
+      }
+
+      .fee-name.placeholder {
+        color: var(--text-light);
+      }
+
+      .fee-amount {
+        background: var(--sand-active);
+        border-radius: 6px;
+        padding: 5px 14px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--white);
+        min-width: 80px;
+        text-align: center;
+      }
+
+      .fee-amount.placeholder {
+        background: #d4c4b0;
+        color: var(--white);
+      }
+
+      .fee-actions {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+
+      .fee-action-btn {
+        width: 32px;
+        height: 30px;
+        background: var(--white);
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.15s;
+        color: var(--text-mid);
+      }
+      .fee-action-btn:hover {
+        background: #f5f0ea;
+      }
+      .fee-action-btn:first-child {
+        border-right: 1.5px solid var(--border);
+      }
+      .fee-action-btn svg {
+        width: 13px;
+        height: 13px;
+      }
+
+      /* Water row extras */
+      .water-row-inputs {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: 1;
+      }
+
+      .tower-select {
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        padding: 7px 28px 7px 10px;
+        font-size: 12px;
+        font-family: var(--font);
+        color: var(--text-dark);
+        background: var(--white);
+        appearance: none;
+        -webkit-appearance: none;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232A2A2A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 8px center;
+        background-size: 12px;
+        cursor: pointer;
+        outline: none;
+      }
+
+      .tenant-input {
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        padding: 7px 10px;
+        font-size: 12px;
+        font-family: var(--font);
+        color: var(--text-light);
+        background: var(--white);
+        outline: none;
+        flex: 1;
+      }
+      .tenant-input::placeholder {
+        color: var(--text-light);
+      }
+
+      /* ── MODAL ───────────────────────────────────── */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(4px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+      }
+      .modal-overlay.active {
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      .modal-card {
+        background: var(--white);
+        width: 100%;
+        max-width: 450px;
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        transform: translateY(20px);
+        transition: transform 0.3s ease;
+      }
+      .modal-overlay.active .modal-card {
+        transform: translateY(0);
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+      }
+      .modal-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--text-dark);
+      }
+      .modal-close {
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--text-mid);
+        padding: 4px;
+      }
+
+      .modal-body {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .form-group label {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-mid);
+      }
+      .form-group input,
+      .form-group select {
+        padding: 10px;
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        font-family: var(--font);
+        font-size: 14px;
+        outline: none;
+      }
+      .form-group input:focus,
+      .form-group select:focus {
+        border-color: var(--sand-btn);
+      }
+
+      .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 10px;
+      }
+      .cancel-btn {
+        background: transparent;
+        border: 1.5px solid var(--border);
+        padding: 8px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-family: var(--font);
+        font-weight: 600;
+        color: var(--text-mid);
+      }
+      .save-btn {
+        background: var(--sand-active);
+        border: none;
+        padding: 8px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-family: var(--font);
+        font-weight: 600;
+        color: white;
+      }
+      .save-btn:hover {
+        background: var(--sand-dark);
+      }
+
+      /* ── CALENDAR STYLES ─────────────────────────── */
+      .calendar-wrapper {
+        user-select: none;
+        padding: 0 4px;
+      }
+      .calendar-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+      .calendar-nav button {
+        background: transparent;
+        border: 1px solid var(--border);
+        cursor: pointer;
+        font-size: 16px;
+        color: var(--text-mid);
+        width: 32px; height: 32px;
+        border-radius: 8px;
+        display: flex; align-items: center; justify-content: center;
+        transition: all 0.15s;
+      }
+      .calendar-nav button:hover {
+        background: #f5f0ea;
+        color: var(--text-dark);
+        border-color: var(--sand);
+      }
+      #calendarMonthYear {
+        font-weight: 700;
+        color: var(--text-dark);
+        font-size: 15px;
+      }
+      .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+        text-align: center;
+      }
+      .calendar-day-header {
+        font-size: 11px;
+        color: var(--text-light);
+        font-weight: 600;
+        text-transform: uppercase;
+        padding-bottom: 8px;
+      }
+      .calendar-day {
+        font-size: 14px;
+        width: 100%;
+        aspect-ratio: 1;
+        display: flex; align-items: center; justify-content: center;
+        border-radius: 50%;
+        cursor: pointer;
+        color: var(--text-dark);
+        transition: background 0.15s;
+        font-weight: 500;
+      }
+      .calendar-day:hover:not(.empty):not(.selected) {
+        background: #f5f0ea;
+      }
+      .calendar-day.selected {
+        background: var(--sand-active);
+        color: white;
+        font-weight: 600;
+      }
+      .calendar-day.today {
+        border: 1.5px solid var(--sand-active);
+        color: var(--sand-dark);
+      }
+      .calendar-day.empty {
+        cursor: default;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ── TOP NAV ───────────────────────────────────── -->
+    <header class="topnav">
+      <img
+        src="/src/images/Governor's Place Logo - Up.png"
+        alt="Logo"
+        style="height: 46px; width: auto"
+      />
+      <span class="brand-name"
+        >Governor's Place Condominium Association Inc.</span
+      >
+      <div class="bell-btn">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+          <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+        </svg>
+      </div>
+    </header>
+
+    <!-- ── BODY ──────────────────────────────────────── -->
+    <div class="layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <p class="sidebar-label">Menu</p>
+
+        <a class="nav-item" href="dashboard.html">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+          </svg>
+          Dashboard
+        </a>
+
+        <a class="nav-item" href="tenants.html">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          Tenants
+        </a>
+
+        <a class="nav-item active" href="billing.html">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="2" y="5" width="20" height="14" rx="2" />
+            <line x1="2" y1="10" x2="22" y2="10" />
+          </svg>
+          Bills
+        </a>
+
+        <a class="nav-item" href="payments.html">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <polyline points="9 9 9 15" />
+            <polyline points="15 9 15 15" />
+          </svg>
+          Payments
+        </a>
+
+        <div class="sidebar-spacer"></div>
+        <button class="logout-btn">Log-out</button>
+      </aside>
+
+      <!-- MAIN -->
+      <main class="main">
+        <!-- Page header -->
+        <div class="page-header">
+          <div class="page-icon">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <line x1="2" y1="10" x2="22" y2="10" />
+            </svg>
+          </div>
+          <h1 class="page-title">Billings</h1>
+          <button class="download-btn">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download Report
+          </button>
+        </div>
+
+        <!-- Outer card -->
+        <div class="outer-card">
+          <!-- Billing period banner -->
+          <div class="billing-banner">
+            <div class="clock-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+                <!-- checkmark overlay hint -->
+              </svg>
+            </div>
+            <span class="billing-banner-text"
+              >Set Billing Period to notify tenants.</span
+            >
+            <button class="set-calendar-btn">Set Calendar date</button>
+          </div>
+
+          <!-- Tenants Banner -->
+          <div class="tenants-banner">
+            <div class="users-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <span class="tenants-banner-text">Tenants billing</span>
+            <a href="masterlist.html" class="view-tenants-banner-btn">View</a>
+          </div>
+
+          <!-- Tower units price -->
+          <div class="billing-banner">
+            <div class="clock-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <!-- Base / ground line -->
+                <line x1="2" y1="22" x2="22" y2="22" />
+                <!-- Main tower body -->
+                <rect x="9" y="10" width="6" height="12" />
+                <!-- Tower top / spire base -->
+                <polygon points="12 2 7 10 17 10" />
+                <!-- Windows -->
+                <rect x="10.5" y="13" width="1.5" height="2" />
+                <rect x="12.5" y="13" width="1.5" height="2" />
+                <rect x="10.5" y="17" width="1.5" height="2" />
+                <rect x="12.5" y="17" width="1.5" height="2" />
+              </svg>
+            </div>
+            <span class="billing-banner-text">Tower Units price</span>
+            <a href="towerunits.html" class="view-tenants-banner-btn">View</a>
+          </div>
+
+          <!-- Fees section -->
+          <div class="fees-section">
+            <!-- Fixed Bills -->
+            <div class="fees-group-label">Fixed Bills</div>
+
+            <div id="fixed-fees"></div>
+
+            <!-- Additional Fees -->
+            <div class="fees-group-label">Additional Fees</div>
+
+            <div class="fee-row" id="add-fee-placeholder" style="cursor: pointer">
+              <div class="fee-plus-icon">+</div>
+              <span class="fee-name placeholder">Add a new fee...</span>
+            </div>
+
+          </div>
+          <!-- /fees-section -->
+        </div>
+        <!-- /outer-card -->
+      </main>
+    </div>
+
+    <!-- Edit Fee Modal -->
+    <div class="modal-overlay" id="editFeeModal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 class="modal-title">Edit Fee</h2>
+          <button class="modal-close" onclick="closeEditFeeModal()">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="editFeeForm">
+            <input type="hidden" id="editFeeId" />
+
+            <div class="form-group">
+              <label for="editFeeName">Fee Name</label>
+              <input type="text" id="editFeeName" required />
+            </div>
+
+            <div class="form-group">
+              <label for="editFeeAmount">Amount</label>
+              <input type="number" id="editFeeAmount" step="0.01" required />
+            </div>
+
+            <div class="form-group">
+              <label for="editAppliesTo">Applies To</label>
+              <select id="editAppliesTo">
+                <option value="all">All Tenants</option>
+                <option value="tower">Specific Tower</option>
+                <option value="unit">Specific Unit</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="editTowerGroup" style="display: none">
+              <label for="editTowerId">Tower</label>
+              <select id="editTowerId">
+                <option value="">Select Tower</option>
+                <option value="1">Tower 1</option>
+                <option value="2">Tower 2</option>
+                <option value="3">Tower 3</option>
+                <option value="4">Tower 4</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="editUnitGroup" style="display: none">
+              <label for="editUnitId">Unit ID</label>
+              <input type="text" id="editUnitId" />
+            </div>
+
+            <div class="form-group">
+              <label for="editIsActive">Status</label>
+              <select id="editIsActive">
+                <option value="1">Active</option>
+                <option value="0">Inactive</option>
+              </select>
+            </div>
+
+            <div class="form-actions">
+              <button
+                type="button"
+                class="cancel-btn"
+                onclick="closeEditFeeModal()"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="save-btn">Save Changes</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Fee Modal -->
+    <div class="modal-overlay" id="addFeeModal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 class="modal-title">Add New Fee</h2>
+          <button class="modal-close" onclick="closeAddFeeModal()">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="addFeeForm">
+            <div class="form-group">
+              <label for="addFeeName">Fee Name</label>
+              <input type="text" id="addFeeName" required />
+            </div>
+
+            <div class="form-group">
+              <label for="addFeeAmount">Amount</label>
+              <input type="number" id="addFeeAmount" step="0.01" required />
+            </div>
+
+            <div class="form-group">
+              <label for="addAppliesTo">Applies To</label>
+              <select id="addAppliesTo">
+                <option value="all">All Tenants</option>
+                <option value="tower">Specific Tower</option>
+                <option value="unit">Specific Unit</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="addTowerGroup" style="display: none">
+              <label for="addTowerId">Tower</label>
+              <select id="addTowerId">
+                <option value="">Select Tower</option>
+                <option value="1">Tower 1</option>
+                <option value="2">Tower 2</option>
+                <option value="3">Tower 3</option>
+                <option value="4">Tower 4</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="addUnitGroup" style="display: none">
+              <label for="addUnitId">Unit ID</label>
+              <input type="text" id="addUnitId" />
+            </div>
+
+            <div class="form-group">
+              <label for="addIsActive">Status</label>
+              <select id="addIsActive">
+                <option value="1">Active</option>
+                <option value="0">Inactive</option>
+              </select>
+            </div>
+
+            <div class="form-actions">
+              <button
+                type="button"
+                class="cancel-btn"
+                onclick="closeAddFeeModal()"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="save-btn">Save Fee</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete Fee Confirmation Modal -->
+    <div class="modal-overlay" id="deleteFeeModal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 class="modal-title">Confirm Deletion</h2>
+          <button class="modal-close" onclick="closeDeleteFeeModal()">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body" style="gap: 24px">
+          <p>Are you sure you want to delete this fee? This action cannot be undone.</p>
+          <div class="form-actions">
+            <button type="button" class="cancel-btn" onclick="closeDeleteFeeModal()">Cancel</button>
+            <button type="button" id="confirmDeleteBtn" class="save-btn" style="background-color: #d93025">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Calendar Modal -->
+    <div class="modal-overlay" id="calendarModal">
+      <div class="modal-card" style="max-width: 380px;">
+        <div class="modal-header">
+          <h2 class="modal-title">Set Billing Due Date</h2>
+          <button class="modal-close" id="closeCalendarModalBtn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="calendar-wrapper">
+            <div class="calendar-nav">
+              <button id="prevMonthBtn">&lt;</button>
+              <span id="calendarMonthYear"></span>
+              <button id="nextMonthBtn">&gt;</button>
+            </div>
+            <div class="calendar-grid" id="calendarGrid">
+              <!-- Days injected by JS -->
+            </div>
+          </div>
+          <div class="form-actions" style="margin-top: 20px;">
+             <button type="button" class="cancel-btn" id="cancelCalendarBtn">Cancel</button>
+             <button type="button" class="save-btn" id="saveDateBtn">Set Date</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

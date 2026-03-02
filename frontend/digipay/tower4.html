@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DigiPay – Tower 4 Tenants</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="/scripts/tower4.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sand: #E8C9A0;
+    --sand-light: #F2DFC0;
+    --sand-btn: #D4A96A;
+    --sand-dark: #C49452;
+    --sand-active: #EBBB8C;
+    --bg: #F5F3EF;
+    --card-bg: #EFEFEF;
+    --white: #FFFFFF;
+    --text-dark: #2A2A2A;
+    --text-mid: #5A5A5A;
+    --text-light: #888;
+    --border: #E0DDD8;
+    --sidebar-w: 250px;
+    --font: 'DM Sans', sans-serif;
+  }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text-dark);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ── TOP NAV ─────────────────────────────────── */
+  .topnav {
+    display: flex;
+    align-items: center;
+    padding: 18px 32px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    gap: 14px;
+  }
+
+  .brand-name {
+    font-size: 22px; font-weight: 600; color: var(--text-dark);
+    margin-right: auto;
+  }
+
+  .bell-btn {
+    width: 38px; height: 38px;
+    background: var(--sand-active);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    color: var(--white);
+  }
+
+  .bell-btn svg { width: 18px; height: 18px; }
+
+  /* ── BODY LAYOUT ─────────────────────────────── */
+  .layout {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  /* ── SIDEBAR ─────────────────────────────────── */
+  .sidebar {
+    width: var(--sidebar-w);
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    padding: 28px 16px 24px;
+  }
+
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 16px; font-weight: 500; color: var(--text-mid);
+    cursor: pointer; text-decoration: none;
+    margin-bottom: 2px;
+    transition: background 0.15s;
+  }
+
+  .nav-item:hover { background: #F5F0EA; }
+
+  .nav-item.active {
+    background: var(--sand-active);
+    color: var(--white);
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(212, 169, 106, 0.3);
+  }
+
+  .nav-item svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  .sidebar-spacer { flex: 1; }
+
+  .logout-btn {
+    background: var(--sand-active);
+    border: none;
+    border-radius: 10px;
+    padding: 11px 0;
+    width: 100%;
+    font-size: 14px; font-weight: 600;
+    font-family: var(--font);
+    color: #ffffff;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .logout-btn:hover { background: var(--sand-dark); }
+
+  /* ── MAIN CONTENT ────────────────────────────── */
+  .main {
+    flex: 1;
+    padding: 36px 48px;
+    background: var(--bg);
+    overflow-y: auto;
+  }
+
+  /* Page header row */
+  .page-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .page-icon {
+    width: 52px; height: 52px;
+    background: var(--sand-active);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .page-icon svg { width: 28px; height: 28px; color: white; }
+
+  .page-title {
+    font-size: 30px; font-weight: 400;
+    flex: 1;
+  }
+
+  .add-tenant-btn {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    padding: 10px 28px;
+    font-size: 14px; font-weight: 500;
+    font-family: var(--font);
+    cursor: pointer;
+    color: var(--text-dark);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .add-tenant-btn:hover { border-color: var(--sand-btn); background: var(--sand-light); }
+
+  .download-btn {
+    background: var(--sand-active);
+    border: none;
+    border-radius: 999px;
+    padding: 10px 24px;
+    font-size: 14px; font-weight: 600;
+    font-family: var(--font);
+    cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    color: var(--white);
+    transition: background 0.15s;
+  }
+  .download-btn:hover { background: var(--sand-dark); }
+  .download-btn svg { width: 15px; height: 15px; }
+
+  /* ── OUTER CARD ──────────────────────────────── */
+  .outer-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 0 0 28px 0;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ── TOWER IMAGE BANNER ──────────────────────── */
+  .tower-banner {
+    width: 100%;
+    height: 160px;
+    overflow: hidden;
+    border-radius: 16px 16px 0 0;
+    background: linear-gradient(135deg, #d4c5b0 0%, #c8b89a 50%, #b8a888 100%);
+  }
+
+  .tower-banner img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Placeholder interior image using CSS */
+  .tower-banner-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #cfc0a8 0%, #b8a890 40%, #a89878 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Simulated interior room */
+  .room-scene {
+    width: 100%; height: 100%;
+    position: relative;
+    background: linear-gradient(180deg, #e8ddd0 0%, #d4c8b8 100%);
+  }
+
+  .room-scene::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 45%;
+    background: #c8b8a4;
+    border-radius: 0;
+  }
+
+  /* Sofa shape */
+  .sofa {
+    position: absolute;
+    bottom: 20%; left: 15%;
+    width: 55%; height: 28%;
+    background: linear-gradient(180deg, #b09878 0%, #987860 100%);
+    border-radius: 8px 8px 4px 4px;
+  }
+
+  .sofa::before {
+    content: '';
+    position: absolute;
+    top: -30%; left: 2%;
+    width: 96%; height: 35%;
+    background: linear-gradient(180deg, #c8a888 0%, #b09070 100%);
+    border-radius: 6px;
+  }
+
+  /* Cushion accents */
+  .cushion {
+    position: absolute;
+    top: 10%; width: 28%; height: 70%;
+    background: linear-gradient(135deg, #8a7060 0%, #6a5040 100%);
+    border-radius: 6px;
+  }
+
+  .cushion.left { left: 8%; }
+  .cushion.right { right: 8%; }
+
+  /* Window */
+  .window {
+    position: absolute;
+    top: 8%; right: 5%;
+    width: 22%; height: 60%;
+    background: linear-gradient(180deg, #c8d8e0 0%, #b0c8d4 100%);
+    border: 3px solid #d4c8b8;
+    border-radius: 2px;
+  }
+
+  .window::before, .window::after {
+    content: '';
+    position: absolute;
+    background: #d4c8b8;
+  }
+
+  .window::before {
+    top: 0; bottom: 0;
+    left: 50%; width: 3px;
+    transform: translateX(-50%);
+  }
+
+  .window::after {
+    left: 0; right: 0;
+    top: 50%; height: 3px;
+    transform: translateY(-50%);
+  }
+
+  /* Plant */
+  .plant {
+    position: absolute;
+    bottom: 18%; left: 5%;
+    width: 8%;
+    display: flex; flex-direction: column; align-items: center;
+  }
+
+  .plant-pot {
+    width: 100%; height: 20px;
+    background: #987860;
+    border-radius: 0 0 4px 4px;
+  }
+
+  .plant-foliage {
+    width: 140%; height: 35px;
+    background: radial-gradient(ellipse, #6a8850 0%, #4a6830 60%, transparent 100%);
+    border-radius: 50%;
+  }
+
+  /* ── TABLE ────────────────────────────────────── */
+  .table-wrap {
+    padding: 20px 28px 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  thead tr {
+    background: #F0EDE8;
+  }
+
+  th {
+    padding: 14px 18px;
+    font-size: 13px; font-weight: 600;
+    color: var(--text-dark);
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  th:not(:last-child) {
+    border-right: 1px solid var(--border);
+  }
+
+  td {
+    padding: 14px 18px;
+    font-size: 14px;
+    color: var(--text-mid);
+    border-bottom: 1px solid var(--border);
+  }
+
+  td:not(:last-child) {
+    border-right: 1px solid var(--border);
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  tbody tr:hover {
+    background: #FAFAF8;
+  }
+
+  .col-unit { width: 140px; }
+  .col-floor { width: 140px; }
+  .col-tenant { }
+  .col-actions { width: 130px; }
+
+  /* ── PAGINATION ───────────────────────────────── */
+  .pagination-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 20px 28px 0;
+  }
+
+  .pagination {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--white);
+  }
+
+  .page-btn {
+    min-width: 38px;
+    height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 6px;
+    font-size: 14px; font-weight: 500;
+    color: var(--text-dark);
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    font-family: var(--font);
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .page-btn:hover:not(.active) {
+    background: #F5F0EA;
+  }
+
+  .page-btn.active {
+    background: var(--white);
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  .page-btn + .page-btn {
+    border-left: 1px solid var(--border);
+  }
+
+  .page-btn.next {
+    color: var(--text-dark);
+  }
+
+  .page-btn svg { width: 14px; height: 14px; }
+
+  /* Separator between pages and arrow */
+  .page-sep {
+    width: 1px;
+    height: 24px;
+    background: var(--border);
+    margin: 0;
+  }
+
+  /* ── MODAL ───────────────────────────────────── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .modal-card {
+    background: var(--white);
+    width: 100%;
+    max-width: 450px;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+  }
+  .modal-overlay.active .modal-card { transform: translateY(0); }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  .modal-title { font-size: 20px; font-weight: 600; color: var(--text-dark); }
+  .modal-close { background: none; border: none; cursor: pointer; color: var(--text-mid); padding: 4px; }
+  .modal-body { display: flex; flex-direction: column; gap: 14px; }
+  .info-row { display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  .info-row:last-child { border-bottom: none; }
+  .info-label { font-size: 14px; color: var(--text-light); font-weight: 500; }
+  .info-value { font-size: 14px; color: var(--text-dark); font-weight: 600; text-align: right; }
+</style>
+</head>
+<body>
+
+<!-- ── TOP NAV ───────────────────────────────────── -->
+<header class="topnav">
+  <img src="/src/images/Governor's Place Logo - Up.png" alt="Logo" style="height: 46px; width: auto;" />
+  <span class="brand-name">Governor's Place Condominium Association Inc.</span>
+  <div class="bell-btn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+      <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+    </svg>
+  </div>
+</header>
+
+<!-- ── BODY ──────────────────────────────────────── -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a class="nav-item" href="dashboard.html">
+      <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </a>
+
+    <a class="nav-item active" href="tenants.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Tenants
+    </a>
+
+    <a class="nav-item" href="billing.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      Bills
+    </a>
+
+    <a class="nav-item" href="payments.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="9 9 9 15"/><polyline points="15 9 15 15"/></svg>
+      Payments
+    </a>
+
+    <div class="sidebar-spacer"></div>
+
+    <button class="logout-btn">Log-out</button>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- Page header -->
+    <div class="page-header">
+      <div class="page-icon">
+        <!-- Tower / building icon -->
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="3" width="12" height="18" rx="1" fill="white" opacity="0.9"/>
+          <rect x="9" y="6" width="2" height="2" rx="0.3" fill="#EBBB8C"/>
+          <rect x="13" y="6" width="2" height="2" rx="0.3" fill="#EBBB8C"/>
+          <rect x="9" y="10" width="2" height="2" rx="0.3" fill="#EBBB8C"/>
+          <rect x="13" y="10" width="2" height="2" rx="0.3" fill="#EBBB8C"/>
+          <rect x="9" y="14" width="2" height="2" rx="0.3" fill="#EBBB8C"/>
+          <rect x="13" y="14" width="2" height="2" rx="0.3" fill="#EBBB8C"/>
+          <rect x="10" y="18" width="4" height="3" rx="0.3" fill="#EBBB8C"/>
+        </svg>
+      </div>
+      <h1 class="page-title">Tower 4</h1>
+      <button class="add-tenant-btn">Add Tenant</button>
+      <button class="download-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Tenants
+      </button>
+    </div>
+
+    <!-- Outer card -->
+    <div class="outer-card">
+
+      <!-- Tower banner image -->
+      <div class="tower-banner">
+        <img src="/src/images/tower4.jpg">
+      </div>
+
+      <!-- Table -->
+      <div class="table-wrap">
+        <table id="tenantTable">
+          <thead>
+            <tr>
+              <th class="col-unit">Unit number</th>
+              <th class="col-floor">Floor Level</th>
+              <th class="col-tenant">Tenant</th>
+              <th class="col-actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <!-- Rows injected by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination-row">
+        <div class="pagination" id="pagination">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+
+    </div><!-- /outer-card -->
+  </main>
+</div>
+
+<!-- View Tenant Modal -->
+<div class="modal-overlay" id="viewModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 class="modal-title">Tenant Details</h2>
+      <button class="modal-close" onclick="closeModal()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+    </div>
+    <div class="modal-body" id="modalContent"></div>
+  </div>
+</div>
+
+</body>
+</html>

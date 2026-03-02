@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DigiPay – Tenants</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sand: #E8C9A0;
+    --sand-light: #F2DFC0;
+    --sand-btn: #D4A96A;
+    --sand-dark: #C49452;
+    --sand-active: #EBBB8C;
+    --bg: #F5F3EF;
+    --card-bg: #EFEFEF;
+    --white: #FFFFFF;
+    --text-dark: #2A2A2A;
+    --text-mid: #5A5A5A;
+    --text-light: #888;
+    --border: #E0DDD8;
+    --sidebar-w: 250px;
+    --font: 'DM Sans', sans-serif;
+  }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text-dark);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ── TOP NAV ─────────────────────────────────── */
+  .topnav {
+    display: flex;
+    align-items: center;
+    padding: 18px 32px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    gap: 14px;
+  }
+
+  .logo-circle {
+    width: 46px; height: 46px;
+    background: var(--sand);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-style: italic; font-weight: 700; color: var(--text-dark);
+    letter-spacing: -1px;
+    overflow: hidden;
+  }
+
+  .logo-circle img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+
+  .brand-name {
+    font-size: 22px; font-weight: 600; color: var(--text-dark);
+    margin-right: auto;
+  }
+
+  .topnav-greeting {
+    font-size: 15px; font-weight: 500; color: var(--text-dark);
+    margin-right: auto;
+  }
+
+  .bell-btn {
+    width: 38px; height: 38px;
+    background: var(--sand-active);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    color: var(--white);
+  }
+
+  .bell-btn svg { width: 18px; height: 18px; }
+
+  /* ── BODY LAYOUT ─────────────────────────────── */
+  .layout {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  /* ── SIDEBAR ─────────────────────────────────── */
+  .sidebar {
+    width: var(--sidebar-w);
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    padding: 28px 16px 24px;
+  }
+
+  .sidebar-label {
+    font-size: 12px; color: var(--text-light); letter-spacing: 0.04em;
+    margin-bottom: 10px; padding-left: 6px;
+  }
+
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 16px; font-weight: 500; color: var(--text-mid);
+    cursor: pointer; text-decoration: none;
+    margin-bottom: 2px;
+    transition: background 0.15s;
+  }
+
+  .nav-item:hover { background: #F5F0EA; }
+
+  .nav-item.active {
+    background: var(--sand-active);
+    color: var(--white);
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(212, 169, 106, 0.3);
+  }
+
+  .nav-item svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  .sidebar-spacer { flex: 1; }
+
+  .logout-btn {
+    background: var(--sand-active);
+    border: none;
+    border-radius: 10px;
+    padding: 11px 0;
+    width: 100%;
+    font-size: 14px; font-weight: 600;
+    font-family: var(--font);
+    color: #ffffff;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .logout-btn:hover { background: var(--sand-dark); }
+
+  /* ── MAIN CONTENT ────────────────────────────── */
+  .main {
+    flex: 1;
+    padding: 40px 48px;
+    background: var(--bg);
+    overflow-y: auto;
+  }
+
+  /* Page header row */
+  .page-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .page-icon {
+    width: 52px; height: 52px;
+    background: var(--sand-active);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .page-icon svg { width: 28px; height: 28px; color: white; }
+
+  .page-title {
+    font-size: 30px; font-weight: 600;
+    flex: 1;
+  }
+
+  .download-master-btn {
+    background: var(--sand-active);
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-size: 13px; font-weight: 600;
+    font-family: var(--font);
+    cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    color: var(--white);
+    transition: background 0.15s;
+  }
+  .download-master-btn:hover { background: var(--sand-dark); }
+  .download-master-btn svg { width: 15px; height: 15px; }
+
+  /* ── OUTER CARD ──────────────────────────────── */
+  .outer-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 28px 32px 36px;
+    display: flex; flex-direction: column; gap: 22px;
+  }
+
+  /* ── SEARCH ROW ──────────────────────────────── */
+  .search-row {
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .search-wrap {
+    flex: 1;
+    position: relative;
+  }
+
+  .search-wrap svg {
+    position: absolute;
+    left: 14px; top: 50%;
+    transform: translateY(-50%);
+    width: 16px; height: 16px;
+    color: var(--text-light);
+  }
+
+  .search-input {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 14px 11px 40px;
+    font-size: 14px; font-family: var(--font);
+    color: var(--text-dark);
+    background: var(--white);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .search-input::placeholder { color: var(--text-light); }
+  .search-input:focus { border-color: var(--sand-btn); }
+
+  /* ── TOWERS LABEL ────────────────────────────── */
+  .towers-divider {
+    display: flex; align-items: center; gap: 16px;
+    color: var(--text-dark); font-size: 15px; font-weight: 500;
+  }
+
+  .towers-divider::before,
+  .towers-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── TOWERS GRID ─────────────────────────────── */
+  .towers-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  /* ── TOWER CARD ──────────────────────────────── */
+  .tower-card {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  .tower-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  }
+
+  .tower-img-wrap {
+    position: relative;
+    height: 180px;
+    overflow: hidden;
+  }
+
+  .tower-img-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Fallback gradient backgrounds for placeholders */
+  .tower-img-wrap.t1 { background: linear-gradient(135deg, #d4c5b0 0%, #c8b89a 50%, #b8a888 100%); }
+  .tower-img-wrap.t2 { background: linear-gradient(135deg, #a8c5d4 0%, #90afc0 50%, #7898a8 100%); }
+  .tower-img-wrap.t3 { background: linear-gradient(135deg, #b0b8c5 0%, #9aa4b0 50%, #888fa0 100%); }
+  .tower-img-wrap.t4 { background: linear-gradient(135deg, #c5b0a8 0%, #b09088 50%, #987870 100%); }
+
+  .tower-number-badge {
+    position: absolute;
+    top: 12px; right: 12px;
+    width: 30px; height: 30px;
+    background: var(--sand-active);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: var(--white);
+  }
+
+  .tower-body {
+    padding: 16px 18px 18px;
+  }
+
+  .tower-name {
+    font-size: 16px; font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .tower-desc {
+    font-size: 13px; color: var(--text-mid);
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+
+  .tower-footer {
+    display: flex; align-items: center; justify-content: flex-end; gap: 0;
+  }
+
+  .units-count {
+    width: 44px; height: 30px;
+    background: #DCDCDC;
+    border-radius: 999px 0 0 999px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: var(--text-dark);
+  }
+
+  .units-label {
+    background: var(--sand-active);
+    border-radius: 0 999px 999px 0;
+    padding: 0 14px;
+    height: 30px;
+    display: flex; align-items: center;
+    font-size: 13px; font-weight: 600; color: var(--white);
+  }
+
+  /* ── Interior placeholder visuals ───────────────── */
+  .placeholder-interior {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .placeholder-interior svg {
+    width: 80px; height: 80px;
+    opacity: 0.25;
+    color: white;
+  }
+
+  /* ── TABLE STYLES (for search results) ── */
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-top: 20px;
+  }
+  thead tr { background: #F0EDE8; }
+  th { padding: 14px 18px; font-size: 13px; font-weight: 600; color: var(--text-dark); text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 14px 18px; font-size: 14px; color: var(--text-mid); border-bottom: 1px solid var(--border); }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #FAFAF8; }
+  .search-results-container {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- ── TOP NAV ───────────────────────────────────── -->
+<header class="topnav">
+  <img src="/src/images/Governor's Place Logo - Up.png" alt="Logo" style="height: 46px; width: auto;" />
+  <span class="brand-name">Governor's Place Condominium Association Inc.</span>
+  <div class="bell-btn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+      <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+    </svg>
+  </div>
+</header>
+
+<!-- ── BODY ──────────────────────────────────────── -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <p class="sidebar-label">Menu</p>
+
+    <a class="nav-item" href="dashboard.html">
+      <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </a>
+
+    <a class="nav-item active" href="tenants.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Tenants
+    </a>
+
+    <a class="nav-item" href="billing.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      Bills
+    </a>
+
+    <a class="nav-item" href="payments.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="9 9 9 15"/><polyline points="15 9 15 15"/></svg>
+      Payments
+    </a>
+
+    <div class="sidebar-spacer"></div>
+
+    <button class="logout-btn">Log-out</button>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- Page header -->
+    <div class="page-header">
+      <div class="page-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+      </div>
+      <h1 class="page-title">Tenants</h1>
+      <button class="download-master-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Import Tenants
+      </button>
+      <button class="download-master-btn" id="download-masterlist-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Master List
+      </button>
+    </div>
+
+    <!-- Outer card -->
+    <div class="outer-card">
+
+      <!-- Search row -->
+      <div class="search-row">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input class="search-input" type="text" placeholder="Search here:" />
+        </div>
+      </div>
+
+      <!-- Towers divider -->
+      <div class="towers-divider">Towers</div>
+
+      <!-- Towers grid -->
+      <div class="towers-grid">
+
+        <!-- Tower 1 -->
+        <a href="tower1.html" class="tower-card" style="text-decoration: none; color: inherit; display: block;">
+          <div class="tower-img-wrap t1">
+            <div class="placeholder-interior">
+              <!-- Minimal room illustration -->
+              <img src="/src/images/tower1.jpg">
+              </svg>
+            </div>
+            <div class="tower-number-badge">1</div>
+          </div>
+          <div class="tower-body">
+            <div class="tower-name">Tower 1</div>
+            <div class="tower-desc">Where elevated living meets everyday comfort and convenience.</div>
+            <div class="tower-footer">
+              <div class="units-count">48</div>
+              <div class="units-label">units</div>
+            </div>
+          </div>
+        </a>
+
+        <!-- Tower 2 -->
+        <a href="tower2.html" class="tower-card" style="text-decoration: none; color: inherit; display: block;">
+          <div class="tower-img-wrap t2">
+            <div class="placeholder-interior">
+              <img src="/src/images/tower2.jpg">
+            </div>
+            <div class="tower-number-badge">2</div>
+          </div>
+          <div class="tower-body">
+            <div class="tower-name">Tower 2</div>
+            <div class="tower-desc">Where elevated living meets everyday comfort and convenience.</div>
+            <div class="tower-footer">
+              <div class="units-count">64</div>
+              <div class="units-label">units</div>
+            </div>
+          </div>
+        </a>
+
+        <!-- Tower 3 -->
+        <a href="tower3.html" class="tower-card" style="text-decoration: none; color: inherit; display: block;">
+          <div class="tower-img-wrap t3">
+            <div class="placeholder-interior">
+              <img src="/src/images/tower3.jpg">
+            </div>
+            <div class="tower-number-badge">3</div>
+          </div>
+          <div class="tower-body">
+            <div class="tower-name">Tower 3</div>
+            <div class="tower-desc">Where elevated living meets everyday comfort and convenience.</div>
+            <div class="tower-footer">
+              <div class="units-count">144</div>
+              <div class="units-label">units</div>
+            </div>
+          </div>
+        </a>
+
+        <!-- Tower 4 -->
+        <a href="tower4.html" class="tower-card" style="text-decoration: none; color: inherit; display: block;">
+          <div class="tower-img-wrap t4">
+            <div class="placeholder-interior">
+              <img src="/src/images/tower4.jpg">
+            </div>
+            <div class="tower-number-badge">4</div>
+          </div>
+          <div class="tower-body">
+            <div class="tower-name">Tower 4</div>
+            <div class="tower-desc">Where elevated living meets everyday comfort and convenience.</div>
+            <div class="tower-footer">
+              <div class="units-count">48</div>
+              <div class="units-label">units</div>
+            </div>
+          </div>
+        </a>
+
+      </div><!-- /towers-grid -->
+
+      <!-- Search Results -->
+      <div id="search-results-container" class="search-results-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Tower</th>
+              <th>Unit</th>
+              <th>Floor</th>
+              <th>Tenant</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="search-results-body"></tbody>
+        </table>
+      </div>
+
+    </div><!-- /outer-card -->
+  </main>
+</div><!-- /layout -->
+<script>
+  let tenantsData = [];
+
+  async function loadAllTenants() {
+    try {
+      const towers = [1, 2, 3, 4];
+      const promises = towers.map(t => 
+        fetch(`http://localhost:3000/api/tenants/by-tower/${t}`)
+          .then(r => r.json())
+          .then(data => Array.isArray(data) ? data.map(d => ({ ...d, tower: t })) : [])
+          .catch(err => [])
+      );
+      
+      const results = await Promise.all(promises);
+      tenantsData = results.flat();
+      console.log('Loaded tenants for search:', tenantsData.length);
+    } catch (e) {
+      console.error('Failed to load tenants for search', e);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    loadAllTenants();
+    
+    const searchInput = document.querySelector('.search-input');
+    const towersGrid = document.querySelector('.towers-grid');
+    const towersDivider = document.querySelector('.towers-divider');
+    const resultsContainer = document.getElementById('search-results-container');
+    const resultsBody = document.getElementById('search-results-body');
+
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase().trim();
+
+      if (!query) {
+        towersGrid.style.display = 'grid';
+        towersDivider.style.display = 'flex';
+        resultsContainer.style.display = 'none';
+        return;
+      }
+
+      towersGrid.style.display = 'none';
+      towersDivider.style.display = 'none';
+      resultsContainer.style.display = 'block';
+
+      const filtered = tenantsData.filter(t => {
+        const fullName = `${t.first_name || ''} ${t.last_name || ''}`.toLowerCase();
+        const unit = String(t.unit_number || '').toLowerCase();
+        const towerStr = `tower ${t.tower}`;
+        const towerNum = String(t.tower);
+        
+        return fullName.includes(query) || 
+               unit.includes(query) || 
+               towerStr.includes(query) ||
+               (query === towerNum);
+      });
+
+      renderResults(filtered);
+    });
+
+    const downloadBtn = document.getElementById('download-masterlist-btn');
+    if (downloadBtn) {
+        downloadBtn.addEventListener('click', downloadMasterlist);
+    }
+
+    function renderResults(data) {
+      resultsBody.innerHTML = '';
+      if (data.length === 0) {
+        resultsBody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding: 20px;">No tenants found.</td></tr>';
+        return;
+      }
+
+      data.forEach(t => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>Tower ${t.tower}</td>
+          <td>${t.unit_number}</td>
+          <td>${t.floor}</td>
+          <td>${t.first_name} ${t.last_name}</td>
+          <td>
+             <div style="display: flex; gap: 10px;">
+                <button style="background: none; border: none; cursor: pointer; color: #5A5A5A;" title="Go to Tower" onclick="window.location.href='tower${t.tower}.html'">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </button>
+             </div>
+          </td>
+        `;
+        resultsBody.appendChild(tr);
+      });
+    }
+  });
+
+  async function downloadMasterlist() {
+    try {
+        const response = await fetch('http://localhost:3000/api/tenants');
+        if (!response.ok) {
+            throw new Error(`Failed to fetch tenant masterlist: ${response.statusText}`);
+        }
+        const tenants = await response.json();
+
+        if (!Array.isArray(tenants)) {
+            throw new Error('Fetched data is not an array');
+        }
+
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'landscape' });
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(18);
+        doc.text("Tenant Master List", 14, 22);
+        
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(11);
+        doc.setTextColor(100);
+        doc.text(`Generated on: ${new Date().toLocaleDateString()}`, 14, 29);
+
+        const tableColumn = ["Tower", "Unit", "Floor", "Tenant Name", "Email", "Phone", "Move-in Date", "Status"];
+        const tableRows = [];
+
+        tenants.forEach(tenant => {
+            const tenantData = [
+                tenant.tower_name || 'N/A',
+                tenant.unit_number || 'N/A',
+                tenant.floor || 'N/A',
+                `${tenant.first_name || ''} ${tenant.last_name || ''}`.trim(),
+                tenant.gmail_address || 'N/A',
+                tenant.phone_number || 'N/A',
+                tenant.move_in_date ? new Date(tenant.move_in_date).toLocaleDateString() : 'N/A',
+                tenant.tenant_status || 'N/A'
+            ];
+            tableRows.push(tenantData);
+        });
+
+        doc.autoTable({
+            head: [tableColumn],
+            body: tableRows,
+            startY: 35,
+            theme: 'grid',
+            headStyles: { fillColor: [235, 187, 140] }, // A color from your theme: --sand-active
+            styles: { font: 'helvetica', fontStyle: 'normal' },
+        });
+
+        doc.save('tenant_masterlist.pdf');
+
+    } catch (error) {
+        console.error('Error generating PDF:', error);
+        alert(`Could not generate PDF. Please check the console for errors. Error: ${error.message}`);
+    }
+  }
+</script>
+</body>
+</html>
